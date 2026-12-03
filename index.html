@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="편지가 도착했어요">
+<meta property="og:description" content="봉인을 눌러 열어보세요">
+<title>데이트일정보고드립니다</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and luxe (winter edition)
+   IDEA a burgundy envelope sealed with gold-stamped wax; inside, an ivory cotton-paper agenda with a receipt stub
+   PICTURE the envelope on a corduroy oxblood ground; in the letter, two vinyl-toy minis in an embossed frame
+   COLOUR oxblood ground, burgundy envelope, ivory paper, gold foil
+   TYPE Hahmlet (Korean editorial serif) + Instrument Serif (English accents)
+   LAYOUT editor: form left, envelope right; phone: envelope first. Recipient: envelope only, centred */
+:root{color-scheme:light;--ox:#34070d;--ox2:#5b0f18;--bur:#7d1c25;--ivory:#f4efe6;--ivory2:#ebe3d5;--ink:#251b18;--muted:#7b6d65;--gold:#c9a24e;--line:#ddd3c3;--grain:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .06 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;color:var(--ivory);font:16px/1.6 "Hahmlet",serif;overflow-x:clip;background:repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 5px),radial-gradient(120% 80% at 50% 15%,var(--ox2),var(--ox) 72%);background-color:var(--ox)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{margin-bottom:28px}
+.top .ed{font:italic 22px/1 "Instrument Serif",serif;color:var(--gold);margin:0 0 8px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:0 0 10px}
+.top .sub{max-width:62ch;margin:0;color:rgba(244,239,230,.72);font-weight:300}
+.grid{display:grid;gap:32px}
+@media(min-width:880px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.stage-col{position:sticky;top:24px}}
+@media(max-width:879px){.stage-col{order:-1}}
+.panel{background:var(--grain),var(--ivory);color:var(--ink);border-radius:4px;padding:clamp(18px,3vw,28px)}
+.sec{font:italic 21px/1.2 "Instrument Serif",serif;color:var(--bur);margin:22px 0 10px;padding-top:16px;border-top:1px dotted #c9bba6}
+.sec:first-child{margin-top:0;padding-top:0;border:0}
+label,.lab{display:block;font-size:13.5px;color:var(--muted);margin:0 0 4px}
+input,textarea{width:100%;font:16px "Hahmlet",serif;color:var(--ink);background:#fbf8f2;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+input:focus,textarea:focus{outline:2px solid var(--bur);outline-offset:1px}
+textarea{resize:vertical;min-height:100px;line-height:1.7}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.stop{display:grid;grid-template-columns:34px minmax(0,1fr) 40px;gap:8px;align-items:center;margin-bottom:8px}
+.stop .memo{grid-column:2/4}
+.stop .n{font:italic 18px "Instrument Serif",serif;color:var(--bur)}
+.x{width:40px;height:44px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:6px;cursor:pointer;font-size:18px}
+.btn{font:15px "Hahmlet",serif;border-radius:999px;padding:11px 18px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+.btn.main{background:var(--bur);border-color:var(--bur);color:var(--ivory);font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.out{margin-top:14px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.out code{display:block;background:#fbf8f2;border:1px solid var(--line);border-radius:6px;padding:10px;color:var(--ink);margin:6px 0;max-height:90px;overflow:auto;font-size:12.5px}
+.out a{color:var(--bur)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.hint.bad{color:var(--bur);font-weight:600}
+.barlink{display:block;text-decoration:none;color:var(--muted);text-align:center;font-size:12.5px}
+.barlink:hover .bar{opacity:.8}
+.view .again{display:none}
+.count{font-size:13px;color:var(--muted);text-align:right}
+.duo-prev{display:flex;justify-content:center;background:var(--ivory2);border-radius:4px;padding:10px;margin-bottom:14px}
+.duo-prev svg{width:190px;height:auto}
+.people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pp h4{margin:0 0 8px;font-size:15px;font-weight:600}
+.og{margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{font:13px "Hahmlet",serif;border:1px solid var(--line);background:#fbf8f2;color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:34px}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.opt.sw{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border-color:rgba(0,0,0,.18)}
+.opt.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ivory),0 0 0 4px var(--ink)}
+/* envelope */
+.stage{display:grid;place-items:center;padding:24px 0}
+.env{position:relative;width:min(100%,480px);aspect-ratio:1.6;cursor:pointer;border:0;padding:0;background:none;perspective:1400px;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s;filter:drop-shadow(0 34px 30px rgba(0,0,0,.45)) drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.env:hover{transform:translateY(-4px) rotate(-.4deg)}
+.env:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:6px}
+.env .back{position:absolute;inset:0;border-radius:4px;background:#4e0e15}
+.env .card{position:absolute;left:6%;right:6%;top:6%;height:84%;background:var(--grain),var(--ivory);border-radius:2px;z-index:1;transition:transform .8s cubic-bezier(.3,.7,.2,1) .55s}
+.env .card i{position:absolute;left:12%;right:12%;height:2px;background:#e2d9ca;border-radius:2px}
+.env .pocket,.env .flap{position:absolute;inset:0;pointer-events:none}
+.env .pocket{z-index:2}
+.env .pocket svg,.env .flap svg{width:100%;height:100%;display:block;overflow:visible}
+.env .flap{height:66%;transform-origin:top;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.6,.05,.3,1) .2s;z-index:3}
+.env .flap .f{position:absolute;inset:0;backface-visibility:hidden}
+.env .flap .b{transform:rotateX(180deg)}
+.env .seal{position:absolute;left:50%;top:64%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-6deg);z-index:4;transition:transform .45s cubic-bezier(.5,-.4,.5,1),opacity .35s;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.env .seal svg{width:100%;height:100%;display:block}
+.env.open{transform:none}
+.env.open .seal{transform:translate(-50%,-30%) scale(.7) rotate(-30deg);opacity:0}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .card{transform:translateY(-48%)}
+.env.out{opacity:0;transform:translateY(16px) scale(.98)}
+.recv{text-align:center;color:rgba(244,239,230,.6);font:italic 18px "Instrument Serif",serif;margin:6px 0 0}
+.recv span{font:300 14px "Hahmlet",serif;display:block;margin-top:2px}
+/* letter */
+.lwrap{display:none;width:min(100%,540px);margin:0 auto}
+.lwrap.on{display:block;animation:rise .8s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.paper{filter:drop-shadow(0 30px 34px rgba(0,0,0,.4))}
+.letter{position:relative;background:var(--grain),var(--ivory);color:var(--ink);padding:clamp(24px,6vw,44px) clamp(20px,6vw,44px) 36px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x}
+.letter .mini{position:absolute;right:clamp(16px,4vw,30px);top:clamp(16px,4vw,26px);width:54px;transform:rotate(-8deg)}
+.letter .to{font:italic 19px "Instrument Serif",serif;color:var(--bur);margin:0}
+.letter .to b{font:600 17px "Hahmlet",serif;color:var(--ink);margin-left:4px}
+.letter h2{font-size:clamp(26px,6vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:600;margin:6px 0 4px;padding-right:64px}
+.letter .date{font:italic 17px "Instrument Serif",serif;color:var(--muted);margin:0 0 22px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) clamp(112px,36%,180px);gap:clamp(12px,3vw,24px);align-items:start;padding-top:18px;border-top:1px dotted #c9bba6}
+.route{list-style:none;margin:0;padding:0}
+.route li{display:grid;grid-template-columns:30px minmax(0,1fr);padding:9px 0;border-bottom:1px dotted #d8ccb9}
+.route li:last-child{border-bottom:0}
+.route .no{font:italic 15px "Instrument Serif",serif;color:var(--bur);padding-top:3px}
+.route .p{font-weight:600;font-size:18px;line-height:1.35}
+.route .p a{color:inherit;text-decoration:none}
+.route .m{grid-column:2;font-size:13.5px;color:var(--muted);font-weight:300}
+.frame{background:var(--ivory2);padding:8px 6px 4px;box-shadow:inset 0 0 0 4px var(--ivory2),inset 0 0 0 5px #cdb98a,inset 0 0 0 7px var(--ivory2),inset 0 0 0 8px #cdb98a}
+.frame svg{width:100%;height:auto;display:block}
+.frame p{margin:0 0 6px;text-align:center;font:italic 14px "Instrument Serif",serif;color:var(--muted)}
+.note{margin:26px 0 0;font-weight:300;font-size:16.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.01em}
+.sign{text-align:right;margin:14px 0 0;font:italic 19px "Instrument Serif",serif;color:var(--bur)}
+.sign b{font:600 16px "Hahmlet",serif;color:var(--ink);margin-left:4px}
+.stub{margin-top:26px;padding-top:16px;border-top:1.5px dashed rgba(37,27,24,.45)}
+.stub .tot{display:flex;justify-content:space-between;align-items:baseline;font-family:"Instrument Serif",serif;font-size:19px;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.stub .tot b{font-weight:400;font-size:24px;letter-spacing:.02em}
+.bar{display:block;width:70%;height:48px;margin:16px auto 8px}
+.stub .keep{text-align:center;font:italic 16px "Instrument Serif",serif;margin:0}
+.stub .no{text-align:center;font-size:12px;color:var(--muted);margin:2px 0 0}
+.after{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
+.again{font:300 14px "Hahmlet",serif;background:none;border:0;color:rgba(244,239,230,.7);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mine{display:none;background:var(--ivory);color:var(--bur);text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px}
+.view .mine{display:block}
+.view .wrap{min-height:100svh;display:grid;place-items:center}
+.view .top,.view .editor-col,.view .foot{display:none}
+.view .grid{display:block;width:100%}
+.view .stage{padding:0}
+.foot{margin-top:40px;font-size:12.5px;color:rgba(244,239,230,.5)}
+.vfoot{text-align:center;font-size:12px;color:rgba(244,239,230,.45);margin-top:18px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.wrap{position:relative;z-index:1}
+.snow svg{position:absolute;top:-30px;animation:fall linear forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx),55vh) rotate(var(--r))}100%{transform:translate(calc(var(--dx)*-.5),112vh) rotate(calc(var(--r)*2))}}
+@media(prefers-reduced-motion:reduce){.env,.env .flap,.env .seal,.env .card,.lwrap.on{transition:none;animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset=".45" stop-color="#d4ad55"/><stop offset=".7" stop-color="#f3d98c"/><stop offset="1" stop-color="#9a7428"/></linearGradient>
+</defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <p class="ed">Winter Edition</p>
+    <h1>데이트일정보고드립니다</h1>
+    <p class="sub">갈 곳을 순서대로 적고 짧은 편지를 남기면, 실링 왁스로 봉한 편지 링크가 만들어져요. 내용은 서버에 저장되지 않고 링크 안에만 담겨서, 링크를 받은 사람만 열 수 있어요.</p>
+  </header>
+  <div class="grid">
+    <div class="editor-col">
+      <form class="panel" id="f">
+        <h3 class="sec">To &amp; From</h3>
+        <div class="row2">
+          <div><label for="to">받는 사람</label><input id="to" maxlength="20"></div>
+          <div><label for="from">보내는 사람</label><input id="from" maxlength="20"></div>
+        </div>
+        <div class="row2">
+          <div><label for="date">날짜 (왁스에 새겨져요)</label><input id="date" type="date"></div>
+          <div><label for="title">오늘의 제목</label><input id="title" maxlength="30"></div>
+        </div>
+        <h3 class="sec">Our agenda</h3>
+        <div id="stops"></div>
+        <button type="button" class="btn" id="add">+ 장소 추가</button>
+        <div style="margin-top:16px"><label for="link">네이버지도 저장 리스트 링크 (선택)</label><input id="link" inputmode="url" autocomplete="off" placeholder="naver.me/... 공유 링크 붙여넣기"><p class="hint" id="linkHint">네이버지도 앱에서 저장 → 리스트 선택 → 공유 → 링크 복사. 편지 하단 바코드를 누르면 이 리스트가 열려요.</p></div>
+        <h3 class="sec">The two of us</h3>
+        <div class="duo-prev" id="duoPrev"></div>
+        <div class="people" id="people"></div>
+        <h3 class="sec">A short note</h3>
+        <label for="note">짧은 편지 (3줄까지)</label>
+        <textarea id="note" rows="3" maxlength="140"></textarea>
+        <div class="count" id="cnt"></div>
+        <div class="actions">
+          <button type="button" class="btn main" id="make">편지 봉하고 링크 만들기</button>
+          <button type="button" class="btn" id="reset">예시로 되돌리기</button>
+        </div>
+        <div class="out" id="out" hidden></div>
+      </form>
+    </div>
+    <div class="stage-col">
+      <div class="stage" id="stage"></div>
+      <p class="recv" id="recv">a letter for you<span>봉인을 눌러 열어보세요</span></p>
+    </div>
+  </div>
+  <p class="foot">© 2026 데이트일정보고드립니다. All rights reserved.</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chars=s=>Array.from(String(s||'').trim());
+const sealText=d=>{const m=/^\d{4}-(\d\d)-(\d\d)$/.exec(d.date||'');return m?`${m[1]}.${m[2]}`:'♥'};
+const safeLink=u=>{let t=String(u||'').trim();let m=t.match(/https?:\/\/[^\s"'<>]+/);if(!m&&/^(naver\.me|m?\.?map\.naver\.com)\//.test(t))m=['https://'+t.split(/\s/)[0]];if(!m)return'';try{const x=new URL(m[0]);return x.protocol==='https:'&&/(^|\.)naver\.(me|com)$/.test(x.hostname)?x.href:''}catch(e){return''}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(h,t,a)=>'#'+hx(h).map((v,i)=>Math.round(v+(hx(t)[i]-v)*a).toString(16).padStart(2,'0')).join('');
+const lt=(h,a)=>mix(h,'#ffffff',a),dk=(h,a)=>mix(h,'#000000',a);
+
+const SKIN=['#f7dcc8','#efc4a3','#d49c76','#9a6644'];
+const HC=['#2a1f1d','#6a4029','#c7a06a'];
+const OC=['#efe7d8','#2b2a2e','#b38a5e','#5a5d63','#7a1d26'];
+const SC=['없음','#f1ebe0','#a3202d','#8a8f96'];
+const EM=['없음','#f6f1e8','#8b6545'];
+const OPTS=[['머리',['숏컷','단발','긴머리','똥머리']],['머리색',HC],['피부',SKIN],['옷',['코트','니트','패딩']],['옷 색',OC],['목도리',SC],['귀마개',EM]];
+const DEF_PEOPLE=[[0,0,0,0,1,2,0],[2,1,0,2,0,0,1]];
+const okP=a=>Array.isArray(a)&&a.length===2&&a.every(x=>Array.isArray(x)&&x.length===7&&x.every((v,i)=>Number.isInteger(v)&&v>=0&&v<OPTS[i][1].length));
+
+let uid=0;
+function person(cx,side,q,u){
+  const [h,hc,sk,o,oc,sc,em]=q,S=SKIN[sk],H=HC[hc],C=OC[oc],id=u+'_'+(side<0?'a':'b');
+  const rg=(n,c)=>`<radialGradient id="${id}${n}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${lt(c,.35)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${dk(c,.28)}"/></radialGradient>`;
+  const P='#34343c',D=[];
+  D.push(`<defs>${rg('s',S)}${rg('h',H)}${rg('c',C)}${rg('p',P)}${sc?rg('f',SC[sc]):''}${em?rg('e',EM[em]):''}</defs>`);
+  D.push(`<ellipse cx="${cx}" cy="136" rx="22" ry="4.5" fill="rgba(60,30,20,.16)"/>`);
+  if(h===1)D.push(`<path d="M${cx-26} 44C${cx-29} 66 ${cx-25} 74 ${cx-16} 74H${cx+16}C${cx+25} 74 ${cx+29} 66 ${cx+26} 44Z" fill="url(#${id}h)"/>`);
+  if(h===2)D.push(`<path d="M${cx-26} 44C${cx-30} 80 ${cx-25} 98 ${cx-14} 98H${cx+14}C${cx+25} 98 ${cx+30} 80 ${cx+26} 44Z" fill="url(#${id}h)"/>`);
+  if(h===3)D.push(`<circle cx="${cx}" cy="18" r="11" fill="url(#${id}h)"/><path d="M${cx-5} 12Q${cx} 9 ${cx+4} 11" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+  D.push(`<rect x="${cx-12}" y="104" width="10" height="30" rx="5" fill="url(#${id}p)"/><rect x="${cx+2}" y="104" width="10" height="30" rx="5" fill="url(#${id}p)"/>`);
+  D.push(`<ellipse cx="${cx-7.5}" cy="133" rx="8" ry="5" fill="#2a2224"/><ellipse cx="${cx+7.5}" cy="133" rx="8" ry="5" fill="#2a2224"/><ellipse cx="${cx-9}" cy="131" rx="3" ry="1.4" fill="#fff" opacity=".18"/><ellipse cx="${cx+6}" cy="131" rx="3" ry="1.4" fill="#fff" opacity=".18"/>`);
+  const ox=cx-side*24;
+  D.push(`<path d="M${cx-side*16} 76L${ox} 98" stroke="url(#${id}c)" stroke-width="11" stroke-linecap="round"/><circle cx="${ox}" cy="101" r="5.5" fill="url(#${id}s)"/>`);
+  if(o===0)D.push(`<path d="M${cx-17} 70Q${cx} 62 ${cx+17} 70L${cx+21} 118Q${cx} 123 ${cx-21} 118Z" fill="url(#${id}c)"/><path d="M${cx-9} 68L${cx} 84L${cx+9} 68" fill="none" stroke="${dk(C,.3)}" stroke-width="1.4"/><path d="M${cx} 84V120" stroke="${dk(C,.25)}" stroke-width="1"/><circle cx="${cx+4}" cy="92" r="1.8" fill="${dk(C,.4)}"/><circle cx="${cx+4}" cy="104" r="1.8" fill="${dk(C,.4)}"/>`);
+  if(o===1)D.push(`<path d="M${cx-18} 70Q${cx} 62 ${cx+18} 70L${cx+19} 108Q${cx} 112 ${cx-19} 108Z" fill="url(#${id}c)"/>${[-12,-6,0,6,12].map(d=>`<path d="M${cx+d} 72V104" stroke="${dk(C,.14)}" stroke-width="1.1" opacity=".7"/>`).join('')}<path d="M${cx-19} 102Q${cx} 106 ${cx+19} 102L${cx+19} 108Q${cx} 112 ${cx-19} 108Z" fill="${dk(C,.12)}"/>`);
+  if(o===2)D.push(`<path d="M${cx-21} 70Q${cx} 60 ${cx+21} 70Q${cx+26} 92 ${cx+22} 114Q${cx} 120 ${cx-22} 114Q${cx-26} 92 ${cx-21} 70Z" fill="url(#${id}c)"/>${[82,95,107].map(y=>`<path d="M${cx-22} ${y}Q${cx} ${y+5} ${cx+22} ${y}" fill="none" stroke="${dk(C,.22)}" stroke-width="1.3"/><path d="M${cx-14} ${y-6}Q${cx-4} ${y-4} ${cx+4} ${y-6}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>`).join('')}<path d="M${cx} 72V116" stroke="${dk(C,.25)}" stroke-width="1"/>`);
+  D.push(`<path d="M${cx+side*16} 76Q${cx+side*20} 94 ${80-side*4} 98" fill="none" stroke="url(#${id}c)" stroke-width="11" stroke-linecap="round"/>`);
+  D.push(`<circle cx="${cx}" cy="46" r="24" fill="url(#${id}s)"/>`);
+  D.push(`<path d="M${cx-25} 52C${cx-27} 26 ${cx-14} 19 ${cx} 19C${cx+14} 19 ${cx+27} 26 ${cx+25} 52C${cx+21} 40 ${cx+12} 35 ${cx+2} 36C${cx-6} 37 ${cx-10} 33 ${cx-12} 31C${cx-15} 38 ${cx-20} 42 ${cx-25} 52Z" fill="url(#${id}h)"/><path d="M${cx-12} 25Q${cx} 21 ${cx+10} 25" stroke="#fff" stroke-opacity=".3" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
+  D.push(`<ellipse cx="${cx-8}" cy="50" rx="2.6" ry="3.4" fill="#2a1d1a"/><ellipse cx="${cx+8}" cy="50" rx="2.6" ry="3.4" fill="#2a1d1a"/><circle cx="${cx-8.8}" cy="48.6" r=".95" fill="#fff"/><circle cx="${cx+7.2}" cy="48.6" r=".95" fill="#fff"/><ellipse cx="${cx-14}" cy="56" rx="4.2" ry="2.6" fill="#ff8a8a" opacity=".35"/><ellipse cx="${cx+14}" cy="56" rx="4.2" ry="2.6" fill="#ff8a8a" opacity=".35"/><path d="M${cx-2.5} 58Q${cx} 60.5 ${cx+2.5} 58" fill="none" stroke="#7a4a3a" stroke-width="1.2" stroke-linecap="round"/>`);
+  if(em)D.push(`<path d="M${cx-24} 46C${cx-24} 14 ${cx+24} 14 ${cx+24} 46" fill="none" stroke="${dk(EM[em],.2)}" stroke-width="3"/><circle cx="${cx-24}" cy="48" r="8.5" fill="url(#${id}e)"/><circle cx="${cx+24}" cy="48" r="8.5" fill="url(#${id}e)"/>`);
+  if(sc){const F=SC[sc],tx=cx-side*7;D.push(`<rect x="${tx-5}" y="68" width="10" height="24" rx="4" fill="url(#${id}f)" transform="rotate(${side*-6} ${tx} 68)"/><rect x="${cx-19}" y="64" width="38" height="11" rx="5.5" fill="url(#${id}f)"/><path d="M${cx-14} 66V73M${cx-7} 66V73M${cx} 66V73M${cx+7} 66V73M${cx+14} 66V73" stroke="${dk(F,.15)}" stroke-width=".9" opacity=".7"/>`)}
+  return D.join('');
+}
+const duo=pp=>{pp=okP(pp)?pp:DEF_PEOPLE;const u='d'+(++uid);
+  return `<svg viewBox="0 0 160 142" role="img" aria-label="손잡은 두 사람">${person(50,-1,pp[0],u)}${person(110,1,pp[1],u)}<circle cx="77" cy="98" r="5.5" fill="url(#${u}_as)"/><circle cx="83" cy="98" r="5.5" fill="url(#${u}_bs)"/><path d="M80 14c-2-4-8-3-8 1 0 4 8 8 8 8s8-4 8-8c0-4-6-5-8-1z" fill="url(#gold)"/></svg>`};
+
+const W={b:'#9b111e',d:'#4f070f',l:'#c42a37',h:'#e98088'};
+const flake=(x,y,r)=>`<g stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path d="M${x} ${y-r}V${y+r}M${x-r*.35} ${y-r*.7}L${x} ${y-r*.42}L${x+r*.35} ${y-r*.7}M${x-r*.35} ${y+r*.7}L${x} ${y+r*.42}L${x+r*.35} ${y+r*.7}" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g>`;
+let gid=0;
+const seal=ch=>{const id='wx'+(++gid),fs=ch.length>2?22:27;
+return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${id}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${W.l}"/><stop offset=".55" stop-color="${W.b}"/><stop offset="1" stop-color="${W.d}"/></radialGradient><radialGradient id="${id}p" cx="62%" cy="66%" r="65%"><stop offset="0" stop-color="${W.l}"/><stop offset=".7" stop-color="${W.b}"/><stop offset="1" stop-color="${W.d}"/></radialGradient></defs>
+<path fill="url(#${id})" d="M50 3c7 0 9 5 15 6s11-2 15 3 0 10 3 15 9 6 9 13-5 9-5 15 5 10 1 16-10 3-14 7-4 11-11 13-10-3-16-3-10 6-16 3-4-10-9-13-12 0-14-6 3-10 0-15-10-7-9-13 7-8 8-14-4-11 1-15 11 1 15-3 3-11 10-12 7 3 13 2z"/>
+<circle cx="50" cy="50" r="33" fill="url(#${id}p)"/><circle cx="50.8" cy="50.8" r="29" fill="none" stroke="${W.d}" stroke-width="2.6" opacity=".8"/><circle cx="50" cy="50" r="29" fill="none" stroke="url(#gold)" stroke-width="2"/>
+${flake(50,33,6)}
+<text x="50.8" y="56.8" text-anchor="middle" dominant-baseline="central" font-family="Instrument Serif,serif" font-size="${fs}" fill="${W.d}" opacity=".9">${esc(ch)}</text>
+<text x="50" y="56" text-anchor="middle" dominant-baseline="central" font-family="Instrument Serif,serif" font-size="${fs}" fill="url(#gold)" stroke="url(#gold)" stroke-width=".35">${esc(ch)}</text></svg>`};
+
+const fmtDate=d=>{if(!d)return'';const x=new Date(d+'T00:00');if(isNaN(x))return d;return `${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getDay()]}, ${x.getDate()} ${['January','February','March','April','May','June','July','August','September','October','November','December'][x.getMonth()]} ${x.getFullYear()}`};
+const mapUrl=n=>'https://map.naver.com/p/search/'+encodeURIComponent(n);
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+function barcode(seed){let s=seed%2147483646+1,x=0,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
+  while(x<196){const w=1+Math.floor(r()*3);if(r()>.38)out+=`<rect x="${x}" width="${w}" height="48"/>`;x+=w+1}
+  return `<svg class="bar" viewBox="0 0 196 48" preserveAspectRatio="none" aria-hidden="true" fill="#251b18">${out}</svg>`}
+
+const SAMPLE={to:'지은',seal:'지은',from:'민준',date:'2026-12-19',title:'첫눈 오는 날의 성수',
+  stops:[{n:'성수 소금빵 가게',m:'줄 서기 전에 도착하기'},{n:'서울숲',m:'눈 쌓인 은행나무길 따라 천천히'},{n:'성수 LP 카페',m:'각자 한 장씩 골라 듣기'},{n:'뚝섬 한강공원',m:'노을 보고 따뜻한 저녁'}],
+  people:DEF_PEOPLE,note:'요즘 바빠서 제대로 못 만났지.\n이번 주말은 휴대폰 내려놓고 걷자.\n목도리 꼭 하고 와!'};
+const KEY='drl-winter';
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.stops))st=structuredClone(SAMPLE);
+if(!okP(st.people))st.people=structuredClone(DEF_PEOPLE);
+
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))};
+
+function snowHearts(){
+  if(reduce)return;
+  const box=document.createElement('div');box.className='snow';
+  box.innerHTML=Array.from({length:34},()=>{const sz=8+Math.random()*14;return `<svg viewBox="0 0 16 16" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" style="left:${(Math.random()*100).toFixed(1)}vw;--dx:${(Math.random()*60-30).toFixed(0)}px;--r:${(Math.random()*90-45).toFixed(0)}deg;animation-duration:${(3.6+Math.random()*3).toFixed(2)}s;animation-delay:${(Math.random()*1.6).toFixed(2)}s;opacity:${(.6+Math.random()*.4).toFixed(2)}"><path d="M8 4.5C6.6 1.6 1.5 2.2 1.5 6 1.5 9.6 8 14 8 14s6.5-4.4 6.5-8c0-3.8-5.1-4.4-6.5-1.5z" fill="url(#gold)"/></svg>`}).join('');
+  document.body.appendChild(box);setTimeout(()=>box.remove(),9000);
+}
+
+function renderStage(d){
+  const ch=sealText(d),lk=safeLink(d.link),stops=(d.stops||[]).filter(s=>s.n&&s.n.trim()),hs=hash(JSON.stringify(d));
+  $('#stage').innerHTML=`<button class="env" id="env" aria-label="편지 열기">
+    <div class="back"></div>
+    <div class="card"><i style="top:22%;right:40%"></i><i style="top:34%"></i><i style="top:44%"></i><i style="top:54%;right:30%"></i></div>
+    <div class="pocket"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+      <linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#8f2630"/><stop offset="1" stop-color="#7a1d26"/></linearGradient>
+      <linearGradient id="pr" x1="1" x2="0"><stop offset="0" stop-color="#862229"/><stop offset="1" stop-color="#6e1820"/></linearGradient>
+      <linearGradient id="pb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#932933"/><stop offset="1" stop-color="#7c1e27"/></linearGradient></defs>
+      <path d="M0 0L76 54Q80 57 84 54L160 0V100H0Z" fill="url(#pl)"/>
+      <path d="M160 0L84 54Q80 57 76 54L160 100Z" fill="url(#pr)"/>
+      <path d="M0 100L74 50Q80 46 86 50L160 100Z" fill="url(#pb)"/>
+      <path d="M0 100L74 50Q80 46 86 50L160 100M0 0L76 54M160 0L84 54" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".5"/>
+      <path d="M1 99.4L74 50.6" stroke="#fff" stroke-opacity=".08" stroke-width=".6"/>
+    </svg></div>
+    <div class="flap">
+      <div class="f a"><svg viewBox="0 0 160 66" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#982b35"/><stop offset="1" stop-color="#84212a"/></linearGradient></defs><path d="M0 0H160L86 60Q80 65 74 60Z" fill="url(#fa)"/><path d="M0 0L74 60Q80 65 86 60L160 0" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".6"/></svg></div>
+      <div class="f b"><svg viewBox="0 0 160 66" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="lin" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f0e8da"/><rect width="1.2" height="5" fill="#c9a24e" opacity=".45"/></pattern></defs><path d="M0 66H160L86 6Q80 1 74 6Z" fill="url(#lin)"/></svg></div>
+    </div>
+    <div class="seal">${seal(ch)}</div>
+  </button>
+  <div class="lwrap" id="letter"><div class="paper"><article class="letter">
+    <div class="mini">${seal(ch)}</div>
+    <p class="to">To.<b>${esc(d.to||'너')}</b></p>
+    <h2>${esc(d.title||'오늘 우리가 갈 곳')}</h2>
+    <p class="date">${esc(fmtDate(d.date))}</p>
+    <div class="rw"><ol class="route">${stops.map((s,i)=>`<li><span class="no">${String(i+1).padStart(2,'0')}/</span><span class="p"><a href="${mapUrl(s.n)}" target="_blank" rel="noopener">${esc(s.n)}</a></span>${s.m?`<span class="m">${esc(s.m)}</span>`:''}</li>`).join('')||'<li><span class="no">01/</span><span class="m">아직 정한 곳이 없어요</span></li>'}</ol>
+      <div class="frame">${duo(d.people)}<p>just the two of us</p></div></div>
+    ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
+    <p class="sign">from.<b>${esc(d.from||'')}</b></p>
+    <div class="stub"><div class="tot"><span>total</span><b>PRICELESS</b></div>${lk?`<a class="barlink" href="${esc(lk)}" target="_blank" rel="noopener" aria-label="네이버지도 저장 리스트 열기">${barcode(hs)}바코드를 누르면 우리 네이버지도 리스트가 열려요</a>`:barcode(hs)}</div>
+  </article></div>
+  <div class="after"><a class="mine" href="./">나도 편지 쓰기</a><button class="again" id="again">다시 봉하기</button></div></div>`;
+  const env=$('#env'),L=$('#letter'),rc=$('#recv');
+  env.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');snowHearts();setTimeout(()=>env.classList.add('out'),reduce?0:1500);setTimeout(()=>{env.hidden=true;rc.hidden=true;L.classList.add('on')},reduce?0:1850)};
+  $('#again').onclick=()=>{L.classList.remove('on');env.hidden=false;rc.hidden=false;env.classList.remove('open','out')};
+}
+
+function renderStops(){
+  $('#stops').innerHTML=st.stops.map((s,i)=>`<div class="stop">
+    <span class="n">${String(i+1).padStart(2,'0')}/</span>
+    <input id="n${i}" data-i="${i}" data-k="n" value="${esc(s.n)}" placeholder="장소 이름" maxlength="30" aria-label="${i+1}번 장소">
+    <button type="button" class="x" data-del="${i}" aria-label="${i+1}번 삭제">×</button>
+    <input id="m${i}" class="memo" data-i="${i}" data-k="m" value="${esc(s.m)}" placeholder="한 줄 메모 (선택)" maxlength="40" aria-label="${i+1}번 메모">
+  </div>`).join('');
+}
+function renderPeople(){
+  $('#duoPrev').innerHTML=duo(st.people);
+  $('#people').innerHTML=['나','함께 가는 사람'].map((nm,pi)=>`<div class="pp"><h4>${nm}</h4>${OPTS.map(([lab,vals],ai)=>`<div class="og"><span class="lab">${lab}</span><div class="opts">${vals.map((v,vi)=>{const on=st.people[pi][ai]===vi,sw=v.startsWith('#');return `<button type="button" class="opt${sw?' sw':''}" data-p="${pi}" data-a="${ai}" data-v="${vi}" aria-pressed="${on}" ${sw?`style="background:${v}" aria-label="${lab} ${vi+1}"`:''}>${sw?'':esc(v)}</button>`}).join('')}</div></div>`).join('')}</div>`).join('');
+}
+function fill(){['to','from','date','title','link','note'].forEach(k=>$('#'+k).value=st[k]||'');renderStops();renderPeople();sync()}
+function sync(){
+  $('#cnt').textContent=`${(st.note||'').split('\n').length}줄 · ${(st.note||'').length}/140자`;
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  const h=$('#linkHint'),bad=st.link&&st.link.trim()&&!safeLink(st.link);h.classList.toggle('bad',!!bad);h.textContent=bad?'네이버지도 공유 링크(naver.me 또는 map.naver.com)만 넣을 수 있어요.':safeLink(st.link)?'연결됐어요. 편지 하단 바코드를 누르면 이 리스트가 열려요.':'네이버지도 앱에서 저장 → 리스트 선택 → 공유 → 링크 복사. 편지 하단 바코드를 누르면 이 리스트가 열려요.';
+  renderStage(st);$('#out').hidden=true;
+}
+
+addEventListener('hashchange',()=>location.reload());
+const m=location.hash.match(/^#d=([A-Za-z0-9_-]+)/);
+if(m){
+  try{const d=dec(m[1]);document.body.classList.add('view');document.title=`${d.to||''}에게 온 편지`;renderStage(d)}
+  catch(e){$('#stage').textContent='편지를 열 수 없어요. 링크가 잘렸는지 확인해 주세요.'}
+}else{
+  fill();
+  $('#f').addEventListener('input',e=>{
+    const t=e.target;
+    if(t.dataset.k){st.stops[+t.dataset.i][t.dataset.k]=t.value}
+    else if(t.id){
+      if(t.id==='note'){const lines=t.value.split('\n');if(lines.length>3)t.value=lines.slice(0,3).join('\n')}
+      if(t.id==='seal'&&chars(t.value).length>2)t.value=chars(t.value).slice(0,2).join('');
+      st[t.id]=t.value}
+    sync();
+  });
+  $('#f').addEventListener('submit',e=>e.preventDefault());
+  $('#stops').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null){st.stops.splice(+i,1);renderStops();sync()}});
+  $('#people').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st.people[+b.dataset.p][+b.dataset.a]=+b.dataset.v;renderPeople();sync()});
+  $('#add').onclick=()=>{if(st.stops.length>=8)return;st.stops.push({n:'',m:''});renderStops();$('#n'+(st.stops.length-1)).focus()};
+  $('#reset').onclick=()=>{st=structuredClone(SAMPLE);fill()};
+  $('#make').onclick=async()=>{
+    const {seal,...rest}=st,lk2=safeLink(st.link);const clean={...rest,link:lk2||undefined,stops:st.stops.filter(s=>s.n.trim()).map(({n,m})=>m?{n,m}:{n})};
+    const url=location.href.split('#')[0]+'#d='+enc(clean);
+    let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+    const o=$('#out');o.hidden=false;
+    o.innerHTML=`${ok?'링크를 복사했어요. 상대에게 보내면 봉인된 편지로 열려요.':'아래 링크를 길게 눌러 복사해 주세요.'}<code>${esc(url)}</code><a href="${esc(url)}" target="_blank" rel="noopener">새 창에서 받는 화면 확인</a>`;
+  };
+}
+}
+</script>
+</body>
+</html>
